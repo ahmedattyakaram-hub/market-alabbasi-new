@@ -163,6 +163,13 @@ $("saveBtn").onclick=async()=>{
 $("changePinBtn").onclick=()=>{const p=$("newPin").value.trim();if(p.length<4){$("adminStatus").textContent="الرقم السري يجب ألا يقل عن 4 أرقام.";return}data.pin=p;localStorage.setItem("marketAlabassiConfig",JSON.stringify(data));$("newPin").value="";$("adminStatus").textContent="تم تغيير الرقم السري على هذا الجهاز."};
 $("fLogo").addEventListener("change",async e=>{if(e.target.files[0])$("logoPreview").textContent="تم اختيار صورة الشعار؛ اضغط حفظ لتطبيقها."});
 $("buttonEditor").addEventListener("change",e=>{if(e.target.matches('select[data-b][data-i][data-k="kind"]')){readEditor();renderEditor()}});
+// فتح وإغلاق لوحة التحكم عند الضغط على عنوانها
+const adminHead = document.querySelector("#adminPanel .panel-head");
+if (adminHead) {
+ adminHead.addEventListener("click", () => {
+  $("adminPanel").classList.toggle("open");
+ });
+}
 render();
 </script>
 </body>
