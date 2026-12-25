@@ -7,159 +7,163 @@
 <title>ماركت العباسي</title>
 <style>
 :root{--blue:#0757b8;--navy:#07336d;--pale:#eef6ff;--ink:#18324f;--line:#dceaff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf4ff,#fff 48%);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eaf4ff,#fff 48%);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
 header{background:linear-gradient(135deg,#064b9f,#1684df);color:#fff;text-align:center;padding:28px 16px 30px;border-radius:0 0 28px 28px;box-shadow:0 8px 25px #0757b833}
-.logo{width:72px;height:72px;margin:0 auto 9px;border:2px solid #ffffff99;border-radius:23px;display:grid;place-items:center;font-size:35px;background:#ffffff20}
+.logo{width:82px;height:82px;margin:0 auto 9px;border:2px solid #ffffff99;border-radius:24px;display:grid;place-items:center;background:#ffffff20;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}.logo .emoji{font-size:39px}
 h1{margin:5px 0;font-size:27px}header p{margin:8px 0 0;color:#e5f2ff}
 main{max-width:680px;margin:20px auto;padding:0 14px 34px}
-.section-title{font-size:18px;font-weight:bold;margin:20px 4px 12px;color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{background:linear-gradient(145deg,#0879dc,#063e9c);border:1px solid #b8d8ff;border-radius:18px;padding:17px 10px;text-align:center;box-shadow:0 6px 15px #164b8520;min-height:98px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:white;text-decoration:none;font-weight:bold}
-.tile .emoji{font-size:27px}.tile:active{transform:scale(.98)}
+.tile{background:linear-gradient(145deg,#0879dc,#063e9c);border:1px solid #b8d8ff;border-radius:18px;padding:15px 10px;text-align:center;box-shadow:0 6px 15px #164b8520;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:white;text-decoration:none;font-weight:bold;cursor:pointer}
+.tile:active{transform:scale(.98)}.tile .emoji{font-size:29px;line-height:1}
+.tile .tile-image{width:38px;height:38px;object-fit:contain;border-radius:9px}
 .panel{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;margin-top:13px;box-shadow:0 5px 16px #164b8510}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;color:var(--navy);font-weight:bold}
 .panel-head h2{font-size:17px;margin:0}.panel-body{display:none;padding-top:10px;line-height:1.8}.panel.open .panel-body{display:block}
 .subbtn{display:block;text-align:center;padding:12px;margin:8px 0;border-radius:12px;background:var(--pale);color:var(--navy);text-decoration:none;font-weight:bold;border:1px solid #d9eaff}
 .small{font-size:13px;color:#62758b;line-height:1.8}
 button{font:inherit;cursor:pointer;border:0}.primary{background:var(--blue);color:#fff;padding:13px 18px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
-input,textarea{width:100%;padding:12px;border:1px solid #cbdcf0;border-radius:10px;font:inherit;margin:6px 0 12px;background:#fff}
-textarea{min-height:76px;resize:vertical}label{font-size:14px;font-weight:bold}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbdcf0;border-radius:10px;font:inherit;margin:6px 0 12px;background:#fff}
+textarea{min-height:76px;resize:vertical}label{font-size:14px;font-weight:bold;display:block}
 #adminEditor{display:none}#adminEditor.show{display:block}
 #adminStatus{margin-top:10px;min-height:22px}
 footer{text-align:center;color:#72849a;font-size:12px;padding:18px 10px}
 .notice{background:#fff8e7;border:1px solid #f2d99c;color:#76551a;padding:10px;border-radius:10px;font-size:12px;line-height:1.7;margin-top:10px}
-@media(max-width:390px){h1{font-size:23px}.tile{min-height:90px}}
+.item-card{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:#fbfdff}
+.item-card img.preview{width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin:6px 0}
+.item-actions{display:flex;gap:8px}.item-actions button{flex:1}
+.secondary{background:#eaf3ff;color:var(--navy);padding:10px;border-radius:10px;font-weight:bold;margin-top:6px}
+.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.content-image{width:100%;max-height:320px;object-fit:contain;border-radius:12px;margin:8px 0}
+.hidden{display:none!important}
+@media(max-width:390px){h1{font-size:23px}.tile{min-height:100px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">🛒</div>
+ <div class="logo" id="brandLogo"><span class="emoji">🛒</span></div>
  <h1 id="storeName">ماركت العباسي</h1>
  <p id="tagline">كل احتياجاتك في مكان واحد</p>
 </header>
 <main>
- <div class="section-title">خدماتنا</div>
- <div class="grid">
-  <a class="tile" href="#offers"><span class="emoji">🏷️</span>العروض</a>
-  <a class="tile" href="#delivery"><span class="emoji">🛵</span>الديلفري</a>
-  <a class="tile" href="#contacts"><span class="emoji">☎️</span>الحاج خالد</a>
-  <a class="tile" href="#location"><span class="emoji">📍</span>الموقع</a>
-  <a class="tile" href="#instapay"><span class="emoji">💳</span>انستا باي</a>
-  <a class="tile" href="#vodafone"><span class="emoji">📱</span>فودافون كاش</a>
- </div>
-
- <section class="panel open" id="offers">
-  <div class="panel-head"><h2>🏷️ العروض</h2><span>⌄</span></div>
-  <div class="panel-body"><div id="offersText">تابع أحدث عروض ماركت العباسي.</div><a id="offerImageLink" class="subbtn" target="_blank" rel="noopener" hidden>مشاهدة صورة العرض</a></div>
- </section>
- <section class="panel" id="delivery">
-  <div class="panel-head"><h2>🛵 الديلفري</h2><span>⌄</span></div>
-  <div class="panel-body">اطلب احتياجاتك بالتليفون أو واتساب.<a class="subbtn" id="deliveryCall">اتصال بالديلفري</a><a class="subbtn" id="deliveryWa" target="_blank" rel="noopener">واتساب الديلفري</a></div>
- </section>
- <section class="panel" id="contacts">
-  <div class="panel-head"><h2>☎️ الحاج خالد</h2><span>⌄</span></div>
-  <div class="panel-body"><a class="subbtn" id="khaledCall">اتصال بالحاج خالد</a><a class="subbtn" id="khaledWa" target="_blank" rel="noopener">واتساب الحاج خالد</a><a class="subbtn" id="secondContact">اتصال بجهة التواصل الثانية</a></div>
- </section>
- <section class="panel" id="location">
-  <div class="panel-head"><h2>📍 الموقع</h2><span>⌄</span></div>
-  <div class="panel-body">اضغط لفتح موقع المحل على خرائط Google.<a class="subbtn" id="mapLink" target="_blank" rel="noopener">افتح موقع المحل</a></div>
- </section>
- <section class="panel" id="instapay">
-  <div class="panel-head"><h2>💳 انستا باي</h2><span>⌄</span></div>
-  <div class="panel-body"><label for="instaAmount">المبلغ (اختياري)</label><input id="instaAmount" type="number" min="1" step="0.01" placeholder="اكتب المبلغ"><div class="small">حساب التحويل: <strong id="instaHandle">kiqef@instapay</strong>. انسخ الحساب، ثم افتح تطبيق InstaPay وأكمل التحويل داخله.</div><button class="subbtn" id="copyInsta">نسخ حساب InstaPay وفتح التطبيق</button></div>
- </section>
- <section class="panel" id="vodafone">
-  <div class="panel-head"><h2>📱 فودافون كاش</h2><span>⌄</span></div>
-  <div class="panel-body"><a class="subbtn" id="vod1">فودافون كاش - الحاج خالد</a><a class="subbtn" id="vod2">فودافون كاش - الحاجة</a></div>
- </section>
-
+ <div class="grid" id="mainButtons"></div>
+ <div id="expandedContents"></div>
  <section class="panel" id="adminPanel">
   <div class="panel-head"><h2>⚙️ لوحة التحكم</h2><span>⌄</span></div>
   <div class="panel-body">
    <label for="adminPin">الرقم السري</label>
-   <input id="adminPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="أدخل الرقم السري">
+   <input id="adminPin" type="password" inputmode="numeric" placeholder="أدخل الرقم السري">
    <button class="primary" id="loginBtn">دخول لوحة التحكم</button>
    <div id="adminEditor">
-    <div class="section-title">تعديل بيانات الصفحة</div>
-    <label>اسم الصفحة</label><input id="fName">
+    <h3>بيانات المحل</h3>
+    <label>اسم المحل</label><input id="fName">
     <label>عبارة الترحيب</label><input id="fTagline">
-    <label>نص العروض</label><textarea id="fOffers"></textarea>
-    <label>رابط صورة العرض</label><input id="fOfferImage" type="url">
-    <label>رقم الديلفري</label><input id="fDelivery" inputmode="tel">
-    <label>رقم الحاج خالد</label><input id="fKhaled" inputmode="tel">
-    <label>رقم جهة التواصل الثانية</label><input id="fSecond" inputmode="tel">
-    <label>رابط موقع المحل</label><input id="fMap" type="url">
-    <label>حساب InstaPay</label><input id="fInsta">
-    <label>فودافون كاش - الحاج خالد</label><input id="fVod1" inputmode="tel">
-    <label>فودافون كاش - الحاجة</label><input id="fVod2" inputmode="tel">
-    <button class="primary" id="saveBtn">حفظ التعديلات للجميع</button>
-    <label>تغيير الرقم السري</label><input id="newPin" type="password" inputmode="numeric" placeholder="رقم سري جديد - 4 أرقام على الأقل">
-    <button class="primary" id="changePinBtn">تغيير الرقم السري</button>
+    <label>رسالة أسفل الصفحة</label><textarea id="fFooter"></textarea>
+    <label>أيقونة / صورة الشعار</label><input id="fLogo" type="file" accept="image/*">
+    <div id="logoPreview" class="small"></div>
+    <h3>إدارة الأزرار الرئيسية</h3>
+    <div id="buttonEditor"></div>
+    <button class="secondary" id="addButton">＋ إضافة زر رئيسي</button>
+    <button class="primary" id="saveBtn">حفظ التعديلات على هذا الجهاز</button>
+    <div class="notice">هذه النسخة تحفظ التعديلات داخل المتصفح على هذا الجهاز. لن تظهر التعديلات تلقائياً على أجهزة الزوار الأخرى إلا بعد ربطها بخادم وقاعدة بيانات.</div>
+    <label>تغيير الرقم السري</label><input id="newPin" type="password" placeholder="رقم سري جديد">
+    <button class="secondary" id="changePinBtn">تغيير الرقم السري</button>
    </div>
    <div id="adminStatus" class="small" role="status"></div>
   </div>
  </section>
- <footer>ماركت العباسي • صفحة QR الرسمية</footer>
+ <footer id="pageFooter">ماركت العباسي • أهلاً بكم دائماً</footer>
 </main>
 <script>
 const DEFAULTS={
- name:"ماركت العباسي",tagline:"كل احتياجاتك في مكان واحد",
- offers:"تابع أحدث عروض ماركت العباسي.",offerImage:"",
- delivery:"01006760999",khaled:"01014969691",second:"01061906867",
- map:"https://maps.app.goo.gl/xZQP3p8Xy9PgwATi6",
- insta:"kiqef@instapay",vod1:"01014969691",vod2:"01068065558"
+ name:"ماركت العباسي",tagline:"كل احتياجاتك في مكان واحد",footer:"ماركت العباسي • أهلاً بكم دائماً",logo:"",
+ buttons:[
+  {id:"offers",name:"العروض",icon:"🏷️",type:"offers",items:[{kind:"text",title:"عروض ماركت العباسي",text:"تابع أحدث عروض ماركت العباسي."}]},
+  {id:"delivery",name:"الديلفري",icon:"🛵",type:"contacts",items:[{kind:"contact",title:"اتصال بالديلفري",phone:"01006760999",mode:"call"},{kind:"contact",title:"واتساب الديلفري",phone:"01006760999",mode:"wa"}]},
+  {id:"khaled",name:"الحاج خالد",icon:"☎️",type:"contacts",items:[{kind:"contact",title:"اتصال بالحاج خالد",phone:"01014969691",mode:"call"},{kind:"contact",title:"واتساب الحاج خالد",phone:"01014969691",mode:"wa"}]},
+  {id:"location",name:"الموقع",icon:"📍",type:"links",items:[{kind:"link",title:"افتح موقع المحل",url:"https://maps.app.goo.gl/xZQP3p8Xy9PgwATi6"}]},
+  {id:"instapay",name:"إنستا باي",icon:"💳",type:"insta",account:"kiqef@instapay"},
+  {id:"vodafone",name:"فودافون كاش",icon:"📱",type:"wallets",items:[{title:"فودافون كاش - الحاج خالد",phone:"01014969691"},{title:"فودافون كاش - الحاجة",phone:"01068065558"}]}
+ ],
+ pin:"123455"
 };
-let data={...DEFAULTS};
+let data=loadData(),authenticated=false;
+function loadData(){try{return {...structuredClone(DEFAULTS),...JSON.parse(localStorage.getItem("marketAlabassiConfig")||"{}")}}catch{return structuredClone(DEFAULTS)}}
 const $=id=>document.getElementById(id);
-let authenticated=false;
-const fields={fName:"name",fTagline:"tagline",fOffers:"offers",fOfferImage:"offerImage",fDelivery:"delivery",fKhaled:"khaled",fSecond:"second",fMap:"map",fInsta:"insta",fVod1:"vod1",fVod2:"vod2"};
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function phone(n){return "tel:"+String(n||"").replace(/[^\d+]/g,"")}
 function wa(n){let x=String(n||"").replace(/\D/g,"");if(x.startsWith("0"))x="2"+x;return "https://wa.me/"+x}
+function iconMarkup(b){return b.iconImage?`<img class="tile-image" src="${b.iconImage}" alt="">`:`<span class="emoji">${esc(b.icon||"🔹")}</span>`}
 function render(){
- $("storeName").textContent=data.name;$("tagline").textContent=data.tagline;
- $("offersText").textContent=data.offers;
- $("offerImageLink").hidden=!data.offerImage;if(data.offerImage)$("offerImageLink").href=data.offerImage;
- $("deliveryCall").href=phone(data.delivery);$("deliveryWa").href=wa(data.delivery);
- $("khaledCall").href=phone(data.khaled);$("khaledWa").href=wa(data.khaled);
- $("secondContact").href=phone(data.second);$("mapLink").href=data.map||"#";
- $("instaHandle").textContent=data.insta;
- $("vod1").href=phone(data.vod1);$("vod2").href=phone(data.vod2);
+ $("storeName").textContent=data.name;$("tagline").textContent=data.tagline;$("pageFooter").textContent=data.footer||"";
+ $("brandLogo").innerHTML=data.logo?`<img src="${data.logo}" alt="شعار المحل">`:`<span class="emoji">🛒</span>`;
+ $("mainButtons").innerHTML="";$("expandedContents").innerHTML="";
+ data.buttons.forEach((b,i)=>{
+  const btn=document.createElement("button");btn.className="tile";btn.type="button";btn.innerHTML=iconMarkup(b)+`<span>${esc(b.name)}</span>`;
+  btn.addEventListener("click",()=>{const target=$("content-"+b.id);if(target)target.classList.toggle("open")});
+  $("mainButtons").appendChild(btn);
+  const panel=document.createElement("section");panel.className="panel";panel.id="content-"+b.id;
+  panel.innerHTML=`<div class="panel-head"><h2>${iconMarkup(b)} ${esc(b.name)}</h2><span>⌄</span></div><div class="panel-body">${contentFor(b)}</div>`;
+  panel.querySelector(".panel-head").addEventListener("click",()=>panel.classList.toggle("open"));
+  $("expandedContents").appendChild(panel);
+ });
 }
-function fillEditor(){for(const [id,key] of Object.entries(fields))$(id).value=data[key]||""}
-async function api(path,body){
- const r=await fetch(path,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,cache:"no-store"});
- let j={};try{j=await r.json()}catch{}
- if(!r.ok||j.ok===false)throw new Error(r.status===401?"الرقم السري غير صحيح":(j.error||"تعذر تنفيذ الطلب"));
- return j;
+function contentFor(b){
+ if(b.type==="offers")return (b.items||[]).map(it=>it.kind==="image"?`<img class="content-image" src="${it.image}" alt="${esc(it.title)}">`:it.kind==="link"?`<a class="subbtn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title||"فتح الرابط")}</a>`:`<div class="item-card"><strong>${esc(it.title||"")}</strong><div>${esc(it.text||"")}</div></div>`).join("")||"لا توجد عروض حالياً.";
+ if(b.type==="contacts")return (b.items||[]).map(it=>`<a class="subbtn" href="${it.mode==="wa"?wa(it.phone):phone(it.phone)}">${esc(it.title||"تواصل")} — ${esc(it.mode==="wa"?"واتساب":"اتصال")}</a>`).join("");
+ if(b.type==="links")return (b.items||[]).map(it=>`<a class="subbtn" href="${esc(it.url||"#")}" target="_blank" rel="noopener">${esc(it.title||"فتح الرابط")}</a>`).join("");
+ if(b.type==="insta")return `<label>المبلغ (اختياري)</label><input type="number" min="1" step="0.01" id="amount-${esc(b.id)}" placeholder="اكتب المبلغ"><div class="small">حساب التحويل: <strong>${esc(b.account||"")}</strong></div><button class="subbtn" type="button" onclick="copyAccount('${esc(b.id)}')">نسخ الحساب</button><a class="subbtn" href="https://www.instapay.eg/" target="_blank" rel="noopener">محاولة فتح InstaPay</a><div class="notice">لا يمكن ضمان فتح شاشة تحويل محددة أو تمرير المبلغ تلقائياً؛ أكمل التحويل داخل التطبيق الرسمي.</div>`;
+ if(b.type==="wallets")return (b.items||[]).map((it,i)=>`<div class="item-card"><strong>${esc(it.title||"محفظة")}</strong><label>المبلغ (اختياري)</label><input type="number" min="1" step="0.01" id="wallet-${esc(b.id)}-${i}" placeholder="اكتب المبلغ"><div class="small">رقم المحفظة: ${esc(it.phone||"")}</div><a class="subbtn" href="${phone(it.phone)}">اتصال بالرقم</a><button class="subbtn" type="button" onclick="copyText('${esc(it.phone||"")}')">نسخ الرقم</button></div>`).join("");
+ return "";
 }
-async function load(){try{const j=await api("/api/config");data={...DEFAULTS,...j.data};}catch(e){console.warn(e)}render()}
-document.querySelectorAll(".panel-head").forEach(h=>h.addEventListener("click",()=>h.parentElement.classList.toggle("open")));
-$("loginBtn").onclick=async()=>{
- const pin=$("adminPin").value.trim();if(!pin){$("adminStatus").textContent="اكتب الرقم السري أولاً.";return}
- $("adminStatus").textContent="جارٍ التحقق...";
- try{await api("/api/admin",{action:"login",pin});authenticated=true;await load();fillEditor();$("adminEditor").classList.add("show");$("adminStatus").textContent="تم تسجيل الدخول. يمكنك تعديل البيانات."}
- catch(e){$("adminStatus").textContent=e.message}
-};
+window.copyAccount=async id=>{const b=data.buttons.find(x=>x.id===id);await copyText(b?.account||"")};
+window.copyText=async t=>{try{await navigator.clipboard.writeText(t);alert("تم النسخ")}catch{alert("انسخ البيانات: "+t)}};
+function editorItem(it,bIndex,i){
+ const b=data.buttons[bIndex];
+ let html=`<div class="item-card"><label>اسم العنصر / الزر</label><input data-b="${bIndex}" data-i="${i}" data-k="title" value="${esc(it.title||"")}">`;
+ if(b.type==="offers"){
+  html+=`<label>نوع المحتوى</label><select data-b="${bIndex}" data-i="${i}" data-k="kind"><option value="text" ${it.kind==="text"?"selected":""}>نص</option><option value="image" ${it.kind==="image"?"selected":""}>صورة</option><option value="link" ${it.kind==="link"?"selected":""}>رابط</option></select>`;
+  if(it.kind==="text")html+=`<label>النص</label><textarea data-b="${bIndex}" data-i="${i}" data-k="text">${esc(it.text||"")}</textarea>`;
+  if(it.kind==="link")html+=`<label>الرابط</label><input data-b="${bIndex}" data-i="${i}" data-k="url" value="${esc(it.url||"")}">`;
+  if(it.kind==="image")html+=`<label>صورة العرض</label><input type="file" accept="image/*" data-upload="offer" data-b="${bIndex}" data-i="${i}">`;
+ }else if(b.type==="contacts"){
+  html+=`<label>رقم الهاتف</label><input data-b="${bIndex}" data-i="${i}" data-k="phone" value="${esc(it.phone||"")}"><label>طريقة التواصل</label><select data-b="${bIndex}" data-i="${i}" data-k="mode"><option value="call" ${it.mode==="call"?"selected":""}>اتصال</option><option value="wa" ${it.mode==="wa"?"selected":""}>واتساب</option></select>`;
+ }else if(b.type==="links"){html+=`<label>الرابط</label><input data-b="${bIndex}" data-i="${i}" data-k="url" value="${esc(it.url||"")}">`}
+ else if(b.type==="wallets"){html+=`<label>رقم المحفظة</label><input data-b="${bIndex}" data-i="${i}" data-k="phone" value="${esc(it.phone||"")}">`}
+ html+=`<button class="secondary" type="button" onclick="removeItem(${bIndex},${i})">حذف العنصر</button></div>`;return html;
+}
+function renderEditor(){
+ $("fName").value=data.name;$("fTagline").value=data.tagline;$("fFooter").value=data.footer;
+ $("buttonEditor").innerHTML=data.buttons.map((b,i)=>`<div class="item-card"><h4>زر ${i+1}</h4><label>اسم الزر</label><input data-button="${i}" data-k="name" value="${esc(b.name)}"><label>الأيقونة (رمز تعبيري)</label><input data-button="${i}" data-k="icon" value="${esc(b.icon||"")}"><label>أو ارفع صورة للأيقونة</label><input type="file" accept="image/*" data-upload="icon" data-button="${i}">${b.iconImage?`<img class="preview" src="${b.iconImage}" alt="معاينة الأيقونة">`:""}<label>نوع الزر</label><select data-button="${i}" data-k="type"><option value="offers" ${b.type==="offers"?"selected":""}>عروض (نص/صورة/رابط)</option><option value="contacts" ${b.type==="contacts"?"selected":""}>اتصال / واتساب</option><option value="links" ${b.type==="links"?"selected":""}>روابط / موقع</option><option value="insta" ${b.type==="insta"?"selected":""}>إنستا باي</option><option value="wallets" ${b.type==="wallets"?"selected":""}>فودافون كاش / محافظ</option></select>${b.type==="insta"?`<label>حساب InstaPay</label><input data-button="${i}" data-k="account" value="${esc(b.account||"")}">`:(b.items||[]).map((it,j)=>editorItem(it,i,j)).join("")}<div class="item-actions"><button class="secondary" type="button" onclick="moveButton(${i},-1)">↑ لأعلى</button><button class="secondary" type="button" onclick="moveButton(${i},1)">↓ لأسفل</button><button class="secondary" type="button" onclick="addItem(${i})">＋ إضافة عنصر</button><button class="secondary" type="button" onclick="deleteButton(${i})">حذف الزر</button></div></div>`).join("");
+}
+window.removeItem=(bi,ii)=>{data.buttons[bi].items.splice(ii,1);renderEditor()};
+window.addItem=bi=>{let b=data.buttons[bi];b.items=b.items||[];let it=b.type==="contacts"?{kind:"contact",title:"تواصل جديد",phone:"",mode:"call"}:b.type==="wallets"?{title:"محفظة جديدة",phone:""}:b.type==="links"?{kind:"link",title:"رابط جديد",url:""}:{kind:"text",title:"عنصر جديد",text:""};b.items.push(it);renderEditor()};
+window.deleteButton=i=>{if(confirm("هل تريد حذف هذا الزر؟")){data.buttons.splice(i,1);renderEditor()}};
+window.moveButton=(i,d)=>{let n=i+d;if(n<0||n>=data.buttons.length)return;[data.buttons[i],data.buttons[n]]=[data.buttons[n],data.buttons[i]];renderEditor()};
+function readEditor(){
+ data.name=$("fName").value.trim();data.tagline=$("fTagline").value.trim();data.footer=$("fFooter").value.trim();
+ document.querySelectorAll("[data-button][data-k]").forEach(el=>{const b=data.buttons[+el.dataset.button];b[el.dataset.k]=el.value});
+ document.querySelectorAll("[data-b][data-i][data-k]").forEach(el=>{const it=data.buttons[+el.dataset.b].items[+el.dataset.i];it[el.dataset.k]=el.value});
+}
+function fileToData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+$("loginBtn").onclick=()=>{if($("adminPin").value===data.pin){authenticated=true;$("adminEditor").classList.add("show");renderEditor();$("adminStatus").textContent="تم الدخول إلى لوحة التحكم."}else $("adminStatus").textContent="الرقم السري غير صحيح."};
+$("addButton").onclick=()=>{readEditor();data.buttons.push({id:"custom"+Date.now(),name:"زر جديد",icon:"⭐",type:"offers",items:[]});renderEditor()};
 $("saveBtn").onclick=async()=>{
- if(!authenticated)return;
- const pin=$("adminPin").value.trim();const newData={};
- for(const [id,key] of Object.entries(fields))newData[key]=$(id).value.trim();
- $("adminStatus").textContent="جارٍ حفظ التعديلات...";
- try{await api("/api/admin",{action:"save",pin,data:newData});data={...DEFAULTS,...newData};render();$("adminStatus").textContent="تم الحفظ السحابي بنجاح، والتعديلات متاحة للزوار."}
- catch(e){$("adminStatus").textContent=e.message}
+ if(!authenticated)return;readEditor();
+ const logoFile=$("fLogo").files[0];if(logoFile)data.logo=await fileToData(logoFile);
+ for(const el of document.querySelectorAll('input[type="file"][data-upload]')){
+  if(!el.files[0])continue;const url=await fileToData(el.files[0]);const bi=+el.dataset.button;
+  if(el.dataset.upload==="icon")data.buttons[bi].iconImage=url;
+  else data.buttons[bi].items[+el.dataset.i].image=url;
+ }
+ try{localStorage.setItem("marketAlabassiConfig",JSON.stringify(data));render();renderEditor();$("adminStatus").textContent="تم حفظ التعديلات على هذا الجهاز بنجاح."}
+ catch(e){$("adminStatus").textContent="تعذر الحفظ. قد تكون الصور كبيرة؛ جرّب صوراً أصغر."}
 };
-$("changePinBtn").onclick=async()=>{
- const pin=$("adminPin").value.trim(),newPin=$("newPin").value.trim();
- if(!authenticated)return;
- try{await api("/api/admin",{action:"changePin",pin,newPin});$("newPin").value="";$("adminStatus").textContent="تم تغيير الرقم السري بنجاح."}
- catch(e){$("adminStatus").textContent=e.message}
-};
-$("copyInsta").onclick=async()=>{
- try{await navigator.clipboard.writeText(data.insta);$("adminStatus").textContent="تم نسخ حساب InstaPay."}
- catch(e){alert("حساب InstaPay: "+data.insta)}
- window.open("https://www.instapay.eg/","_blank","noopener");
-};
-load();
+$("changePinBtn").onclick=()=>{const p=$("newPin").value.trim();if(p.length<4){$("adminStatus").textContent="الرقم السري يجب ألا يقل عن 4 أرقام.";return}data.pin=p;localStorage.setItem("marketAlabassiConfig",JSON.stringify(data));$("newPin").value="";$("adminStatus").textContent="تم تغيير الرقم السري على هذا الجهاز."};
+$("fLogo").addEventListener("change",async e=>{if(e.target.files[0])$("logoPreview").textContent="تم اختيار صورة الشعار؛ اضغط حفظ لتطبيقها."});
+$("buttonEditor").addEventListener("change",e=>{if(e.target.matches('select[data-b][data-i][data-k="kind"]')){readEditor();renderEditor()}});
+render();
 </script>
 </body>
 </html>
